@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grade Manager</title>
+</head>
+<body>
+    <script>
+        let students = [
+            { name: "Alice", grades: [85, 92, 78, 90] },
+            { name: "Bob", grades: [72, 68, 75, 70] },
+            { name: "Charlie", grades: [95, 88, 92, 96] },
+            { name: "Diana", grades: [55, 62, 58, 60] },
+            { name: "Eve", grades: [48, 52, 45, 50] }
+        ];
+
+        console.log("Student Grades:");
+
+        students.forEach(student => {
+            let total = student.grades.reduce((rec, grade) => rec + grade, 0);
+            let average = total / student.grades.length;
+
+            console.log(student.name + "'s average: " + average);
+        });
+
+        console.log("Top Student");
+            
+            let topStudent = students[0];
+            let topTotal = students[0].grades.reduce((rec, grade) => rec + grade, 0);
+            let topAverage = topTotal / students[0].grades.length;
+        
+        students.forEach(student => {
+          let total = student.grades.reduce((rec, grade) => rec + grade, 0);
+          let average = total / student.grades.length;
+
+          if (average > topAverage) {
+            topStudent = student;
+            topAverage = average;
+          }
+        });
+
+        console.log("Top average: " + topStudent.name + "with average " + topAverage);  
+
+        function calculateAverage(grades) {
+          let total = grades.reduce
+        }
+        
+
+
+    </script>
+</body>
+</html>

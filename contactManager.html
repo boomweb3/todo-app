@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Manager</title>
+</head>
+<body>
+    <h1>Check Console (F12)</h1>
+    <script>
+        // Our contacts database
+        let contacts = [
+            { id: 1, name: "Alice Johnson", phone: "555-0101", email: "alice@email.com" },
+            { id: 2, name: "Bob Smith", phone: "555-0102", email: "bob@email.com" },
+            { id: 3, name: "Charlie Brown", phone: "555-0103", email: "charlie@email.com" },
+            { id: 4, name: "Diana Prince", phone: "555-0104", email: "diana@email.com" }
+        ];
+
+        console.log("=== CONTACT MANAGER SYSTEM ===\n");
+
+        // TASK 1: Display all contacts
+        console.log("--- ALL CONTACTS ---");
+        contacts.forEach(contact => {
+            console.log(`${contact.id}. ${contact.name}`);
+            console.log(`   Phone: ${contact.phone}`);
+            console.log(`   Email: ${contact.email}`);
+            console.log("");
+        });
+
+        console.log("\n ADDING NEW CONTACT")
+
+        function addContact(id, name, phone, email) {
+          let newContact = {
+            id: id,
+            name: name,
+            phone: phone,
+            email: email
+          };
+        
+        contacts.push(newContact);
+        console.log("Contact added: " + name);
+        }
+
+        addContact(5, "Eve Martinez", "555-0105", "eve@gmail.com")
+        addContact(6, "Frank Wilson", "555-0106", "frank@gmail.com")
+
+        console.log("\n--- UPDATED CONTACT LIST ---");
+        contacts.forEach(contact => {
+            console.log(`${contact.id}. ${contact.name}`);
+            console.log(`   Phone: ${contact.phone}`);
+            console.log(`   Email: ${contact.email}`);
+            console.log("");
+        });
+
+        console.log("\n DELETING A CONTACT")
+
+        function deleteContact(name) {
+          let index = contacts.findIndex(contact => contact.name === name);
+
+          if (index !== -1) {
+            let removed = contacts.splice(index, 1);
+            console.log("Contact deleted: " + removed[0].name);
+          } else {
+            console.log("Contact not found: " + name);
+          }
+        }
+
+        deleteContact("Bob Smith");
+
+        deleteContact("John Doe");
+
+        console.log("\n UPDATED CONTACT LIST (AFTER DELETION)");
+        contacts.forEach(contact => {
+            console.log(`${contact.id}. ${contact.name}`);
+            console.log(`   Phone: ${contact.phone}`);
+            console.log(`   Email: ${contact.email}`);
+            console.log("");
+        });
+        
+        console.log("\n SEARCHING FOR A CONTACT");
+
+        function searchContacts(searchTerm) {
+          let results = contacts.filter(contact => {
+            let contactName = contact.name.toLowerCase();
+            let search = searchTerm.toLowerCase();
+            return contactName.includes(search);
+          });
+          return results;
+        }
+
+        let searchResults = searchContacts("mar");
+        console.log("Search results for 'mar':");
+        if (searchResults.length > 0) {
+          searchResults.forEach(contact => {
+            console.log(`- ${contact.name} (${contact.phone})`);
+          });
+        } else {
+          console.log("No contacts found");
+        }
+
+        let charlieResults = searchContacts("charlie");
+        console.log("Search results for charlie:");
+        if (charlieResults.length > 0) {
+          charlieResults.forEach(contact => {
+            console.log(` -${contact.name} (${contact.phone})`);
+          });
+        } else {
+          console.log("No contacts found");
+        }
+
+
+        let noResults = searchContacts("xyz");
+        console.log("Search results for 'xyz':");
+        if (noResults.length > 0) {
+          noResults.forEach(contact => {
+            console.log(`- ${contact.name} (${contact.phone})`);
+          })
+        } else {
+          console.log("No contacts found");
+        }
+
+        console.log("\n FIND BY PHONE NUMBER");
+
+        function findByPhone(phoneNumber) {
+          let contact = contacts.find(contact => contact.phone === phoneNumber);
+          return contact;
+        }
+
+        let contactFound = findByPhone("555-0103");
+        if (contactFound) {
+          console.log("Contact found:");
+          console.log(` Name: ${contactFound.name}`);
+          console.log(` Phone: ${contactFound.phone}`);
+          console.log(` Email: ${contactFound.email}`);
+        } else {
+          console.log("No contact found with that phone number");
+        }
+
+        console.log("");
+        let notFound = findByPhone("999-999");
+        if (notFound) {
+          console.log("Contact found:");
+          console.log(` Name: ${notFound.name}`);
+          console.log(` Phone: ${notFound.phone}`);
+          console.log(` Email: ${notFound.email}`);
+        } else {
+          console.log("No contact found with that phone number");
+        }
+
+    </script>
+</body>
+</html> 

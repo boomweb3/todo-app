@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Inventory</title>
+</head>
+<body>
+    <script>
+        let products = [
+            { id: 1, name: "Laptop", price: 999, quantity: 5 },
+            { id: 2, name: "Mouse", price: 25, quantity: 20 },
+            { id: 3, name: "Keyboard", price: 75, quantity: 15 },
+            { id: 4, name: "Monitor", price: 300, quantity: 8 }
+        ];
+
+        console.log("=== PRODUCT INVENTORY SYSTEM ===\n");
+
+        console.log("--- ALL PRODUCTS ---");
+        products.forEach(product => {
+            console.log(`${product.id}. ${product.name} - $${product.price} (${product.quantity} in stock)
+            `);
+        })
+
+        console.log("\n--- ADDING NEW PRODUCT ---");
+
+function addProduct(id, name, price, quantity) {
+    let newProduct = {
+        id: id,
+        name: name,
+        price: price,
+        quantity: quantity
+    };
+    products.push(newProduct);
+    console.log("✅ Added: " + name);
+}
+
+addProduct(5, "Webcam", 150, 10);
+
+console.log("\n--- UPDATED PRODUCT LIST ---");
+products.forEach(product => {
+    console.log(`${product.id}. ${product.name} - $${product.price} (${product.quantity} in stock)`);
+});
+
+console.log("\n SEARCH PRODUCTS");
+
+function searchProducts(searchTerm) {
+    let results = products.filter(product => {
+        let productName = product.name.toLowerCase();
+        let search = searchTerm.toLowerCase();
+        return prduct.Name.includes(search);
+    });
+    return results;
+}
+
+let searchResults = searchProducts("key");
+console.log("Search result for 'key':");
+searchResults.forEach(product => {
+  console.log(`- ${product.name} - $${product.price} `);
+});
+
+let mouseResults = searchProducts("mouse");
+console.log("Search result for 'mouse':");
+mouseResults.forEach(product => {
+  console.log(`- ${product.name} - $${product.price}`);
+});
+
+console.log("\n INVENTORY VALUE");
+
+function calculateInventoryValue() {
+    let totalValue = products.reduce((total, product) => {
+      let productValue = product.price * product.quantity;
+      return total + productValue;
+  }, 0);  
+    return totalValue;
+}
+
+let inventoryValue = calculateInventoryValue();
+console.log("Total Inventory Value: $" + inventoryValue);
+
+console.log("\n VALUE BREAKDOWN");
+product.forEach(product => {
+  let productValue = product.price * product.quantity;
+  console.log(`${product.name}: ${product.quantity} * $${product.price} = $${productValue}`);
+});
+
+console.log ("MOST VALUABLE PRODUCT");
+function findMostValuableProduct() {
+  let mostExpensiveProduct = products[0];
+  products.forEach(product => {
+    if (product.price > mostExpensiveProduct.price) {
+      mostExpensiveProduct = product;
+    }
+  });
+
+  return mostExpensiveProduct;
+}
+
+let expensiveProduct = findMostValuableProduct();
+console.log(`Most Valuable Product: ${expensiveProduct.name} -$${expensiveProduct.price}`);
+
+function findCheapestProduct() {
+  let cheapestProduct = products[0]; 
+  products.forEach(product => {
+    if (product.price < cheapestProduct.price) {    
+      cheapestProduct = product;
+    }
+  });
+  return cheapestProduct;
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Array</title>
+  </head>
+  <body>
+    <script>
+      let books = [
+        {title: "The Magic Tree", pages: 24, price: 15},
+        {title: "Ocean Friends", pages: 32, price: 20},
+        {title: "Rainbow Adventure", pages: 16, price: 12},
+        {title: "Space Journey", pages: 28, price: 18}
+      ]
+
+      let titles = books.map(book=> "Book title: " + book.title);
+
+      let longbooks = books.filter(book=> "Long book" + book.pages> 20);
+
+      let totalPages = books.reduce((total, book) => total + book.pages, 0)
+
+      let totalValue = books.reduce((total, book) => total + book.price, 0);
+
+      console.log(titles);
+      console.log(longbooks);
+      console.log("Total Pages: " + totalPages);  
+      console.log("Total Value: $" + totalValue);
+    </script>
+  </body>
+</html>

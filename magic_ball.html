@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Number</title>
+</head>
+<body>
+
+<script>
+  let randomNumber = Math.floor(Math.random() * 6);
+
+  let userQuestion = prompt("Ask the Magic Ball a question:");
+
+  let magicResponse;
+
+  switch(randomNumber) {
+    case 0:
+      magicResponse = "It is certain.";
+      break;
+    case 1:
+      magicResponse = "No not at all";
+      break;
+    case 2:
+      magicResponse = "Maybe yes, maybe no.";
+      break;  
+    case 3:
+      magicResponse = "Ask again later."; 
+      break;
+    case 4:
+      magicResponse = "Definitely yes!";
+      break;
+    case 5:
+      magicResponse = "Absolutely not.";
+      break;
+  default:
+      magicResponse = "Not certain";
+  }
+
+  let finalMessage = `You asked: "${userQuestion}" The Magic Ball says: ${magicResponse}`;
+
+  console.log(finalMessage);
+
+</script>
+</body> 
+</html>
